@@ -15,7 +15,7 @@ Figure~\ref{fig:archi-annexe} shows the platform at the time of writing: the phy
 \draw[arr] (users) -- (cf);
 
 \node[vm] (dvm) at (-2.9,-5.3) {\textbf{deploy-vm}\\[2pt]\footnotesize Supervision dashboard (Docker)\\ Jenkins\\ Traefik (kept for a public IP)\\ \texttt{cloudflared} container};
-\node[vm] (gvm) at (2.9,-5.3) {\textbf{gitlab-vm}\\[2pt]\footnotesize GitLab CE (Docker)\\ Runners for the other interns\\ \texttt{cloudflared} container};
+\node[vm] (gvm) at (2.9,-5.3) {\textbf{gitlab-vm}\\[2pt]\footnotesize GitLab CE (Docker)\\ Runners and Open School stack\\ TitleVator (Streamlit)\\ \texttt{cloudflared} container};
 
 \node[draw, dashed, thick, rounded corners=3pt, inner sep=0.35cm, fit=(dvm)(gvm), label={[font=\small\bfseries]below:Physical server (Proxmox VE)}] (px) {};
 
@@ -26,4 +26,4 @@ Figure~\ref{fig:archi-annexe} shows the platform at the time of writing: the phy
 \label{fig:archi-annexe}
 \end{figure}
 
-Published addresses: \texttt{dashboard.ucac-icam.info} (dashboard, tunnel \texttt{info-control-center}) and \texttt{gitlab.ucac-icam.info} (GitLab, tunnel \texttt{info-gitlab}). Git over SSH (port 2222) and the administration interfaces of Jenkins and Traefik stay on the local network.
+Published addresses: \texttt{dashboard.ucac-icam.info} (dashboard, tunnel \texttt{info-control-center}), \texttt{gitlab.ucac-icam.info} (GitLab), \texttt{titlevator.ucac-icam.info} (TitleVator) and \texttt{open-school-schema.ucac-icam.info} (Open School database interface), the last three through the tunnel \texttt{info-gitlab}; a further subdomain is used for the Open School backend API. SSH access for an intern goes through the same tunnel, behind Cloudflare Access. Git over SSH (port 2222) and the administration interfaces of Jenkins and Traefik stay on the local network.

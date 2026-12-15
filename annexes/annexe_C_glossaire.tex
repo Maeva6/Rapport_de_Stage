@@ -24,5 +24,14 @@
   \item[Hairpin] Network path in which a container calls the address of its own host machine and the traffic must turn around on the same interface; Docker often drops it, which is solved by an alias pointing to the host.
   \item[Reverse proxy] Component that receives client requests and forwards them to the right internal service according to the host name (here the tunnel configuration; Traefik is the alternative kept for a public IP address).
   \item[Drop-in file] Small configuration file placed in a dedicated folder (such as \texttt{sshd\_config.d}) that is read together with the main file; the order of reading decides which value wins.
+  \item[Cloudflare Access (Zero Trust)] Cloudflare service that requires a user to identify (here a one-time code sent by e-mail) before traffic reaches a protected application or an SSH service.
+  \item[Testcontainers] Library that starts throwaway containers (for example a database) during automated tests; if the tests do not reuse them, they accumulate and consume memory.
+  \item[LVM (Logical Volume Manager)] Linux layer that lets a logical volume and its file system be enlarged online after the underlying disk has grown.
+  \item[Snapshot (Proxmox)] Saved state of a virtual machine, used as the way back if an update fails.
+  \item[Rate limiting] Rule that caps the number of requests an address may send in a given time, used to protect a public application from abuse.
+  \item[Streamlit] Python framework for web applications; used here by TitleVator.
+  \item[WSL 2 (Windows Subsystem for Linux)] Windows feature that runs a real Linux system in a lightweight virtual machine; behind its own network address translation by default, so a port redirection is needed to reach it from the local network on Windows~10.
+  \item[auditd] Linux audit daemon, able to record each command run by a given user.
+  \item[Docker group] Linux group whose members can control the Docker daemon, which is equivalent to administrative rights on the machine.
   % TODO: extend this list as new technical terms appear while writing.
 \end{description}
