@@ -24,7 +24,7 @@
   \item[Hairpin] Network path in which a container calls the address of its own host machine and the traffic must turn around on the same interface; Docker often drops it, which is solved by an alias pointing to the host.
   \item[Reverse proxy] Component that receives client requests and forwards them to the right internal service according to the host name (here the tunnel configuration; Traefik is the alternative kept for a public IP address).
   \item[Drop-in file] Small configuration file placed in a dedicated folder (such as \texttt{sshd\_config.d}) that is read together with the main file; the order of reading decides which value wins.
-  \item[Cloudflare Access (Zero Trust)] Cloudflare service that requires a user to identify (here a one-time code sent by e-mail) before traffic reaches a protected application or an SSH service.
+  \item[Cloudflare Access (Zero Trust)] Cloudflare service that requires a user to authenticate before traffic reaches a protected application or an SSH service.
   \item[Testcontainers] Library that starts throwaway containers (for example a database) during automated tests; if the tests do not reuse them, they accumulate and consume memory.
   \item[LVM (Logical Volume Manager)] Linux layer that lets a logical volume and its file system be enlarged online after the underlying disk has grown.
   \item[Snapshot (Proxmox)] Saved state of a virtual machine, used as the way back if an update fails.
